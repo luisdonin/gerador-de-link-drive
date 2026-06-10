@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>root@drive-converter:~</title>
+    <style>
+        :root {
+            --bg-main: #0c0c0c;
+            --term-bg: #171717;
+            --term-header: #2d2d2d;
+            --text-green: #33ff33;
+            --text-dim: #a0a0a0;
+            --text-error: #ff3333;
+            --accent-blue: #51afef;
+            --white: #ffffff;
+            --border: #444444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Janela do Terminal */
+        .terminal-window {
+            background: var(--term-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        /* Barra de Título do Terminal */
+        .terminal-header {
+            background-color: var(--term-header);
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid #222;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-term {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .btn-close { background-color: #ff5f56; }
+        .btn-minimize { background-color: #ffbd2e; }
+        .btn-maximize { background-color: #27c93f; }
+
+        .terminal-title {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            user-select: none;
+        }
+
+        /* Conteúdo do Terminal */
+        .terminal-body {
+            padding: 25px;
+        }
+
+        .command-line {
+            margin-bottom: 15px;
+            color: var(--text-dim);
+        }
+
+        .prompt {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .prompt::after {
+            content: ":~$ ";
+            color: var(--text-dim);
+        }
+
+        .user {
+            color: var(--text-green);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 25px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: #222;
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+
+        .input-wrapper span {
+            color: var(--text-green);
+            margin-right: 8px;
+            user-select: none;
+        }
+
+        input[type="text"] {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+        }
+
+        /* Botões estilo terminal */
+        button {
+            background-color: transparent;
+            border: 1px solid var(--text-green);
+            color: var(--text-green);
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background-color: rgba(51, 255, 51, 0.1);
+            box-shadow: 0 0 8px rgba(51, 255, 51, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Saída do Script/Resultado */
+        .result-box {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+            display: none;
+        }
+
+        .result-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .result-wrapper input {
+            background-color: #1a1a1a;
+            color: var(--text-green);
+            border-color: var(--border);
+        }
+
+        .btn-copy {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            margin-top: 0;
+        }
+
+        .btn-copy:hover {
+            background-color: rgba(81, 175, 239, 0.1);
+            box-shadow: 0 0 8px rgba(81, 175, 239, 0.4);
+        }
+        
+        .error-message {
+            color: var(--text-error);
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal-window">
+    <div class="terminal-header">
+        <div class="terminal-buttons">
+            <span class="btn-term btn-close"></span>
+            <span class="btn-term btn-minimize"></span>
+            <span class="btn-term btn-maximize"></span>
+        </div>
+        <div class="terminal-title">bash - drive_converter.sh</div>
+    </div>
+    
+    <div class="terminal-body">
+        <div class="command-line">
+            <span class="prompt"><span class="user">root</span>@drive-converter</span>./drive_converter.sh
+        </div>
+
+        <h2>Google Drive Link Converter v1.0.4</h2>
+        <p>Insira o link público do Drive para extrair o ID e gerar a URL de download direto.</p>
+        
+        <div class="input-group">
+            <label class="command-line" for="driveUrl"><span class="prompt"><span class="user">root</span>@drive-converter</span>read -p "Link: "</label>
+            <div class="input-wrapper">
+                <span>$</span>
+                <input type="text" id="driveUrl" placeholder="Cole o link do Google Drive aqui..." autocomplete="off">
+            </div>
+            <div id="errorMessage" class="error-message">bash: erro: link inválido ou ID não encontrado no argumento.</div>
+        </div>
+        
+        <button onclick="generateDownloadLink()">[ Executar Script ]</button>
+        
+        <div id="resultBox" class="result-box">
+            <div class="command-line">
+                <span class="prompt"><span class="user">root</span>@drive-converter</span>cat output_link.txt
+            </div>
+            <div class="result-wrapper">
+                <div class="input-wrapper" style="flex-grow: 1; margin-top: 0;">
+                    <input type="text" id="outputUrl" readonly>
+                </div>
+                <button class="btn-copy" onclick="copyToClipboard()">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function generateDownloadLink() {
+        const urlInput = document.getElementById('driveUrl').value.trim();
+        const errorMsg = document.getElementById('errorMessage');
+        const resultBox = document.getElementById('resultBox');
+        const outputInput = document.getElementById('outputUrl');
+        
+        const regex = /\/d\/([a-zA-Z0-9_-]+)/;
+        const match = urlInput.match(regex);
+        
+        if (match && match[1]) {
+            const fileId = match[1];
+            const directDownloadUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
+            
+            errorMsg.style.display = 'none';
+            outputInput.value = directDownloadUrl;
+            resultBox.style.display = 'block';
+        } else {
+            resultBox.style.display = 'none';
+            errorMsg.style.display = 'block';
+        }
+    }
+
+    function copyToClipboard() {
+        const outputInput = document.getElementById('outputUrl');
+        outputInput.select();
+        outputInput.setSelectionRange(0, 99999);
+        
+        navigator.clipboard.writeText(outputInput.value)
+            .then(() => {
+                alert('Link copiado para a área de transferência do terminal!');
+            })
+            .catch(err => {
+                alert('Erro ao copiar. Copie manualmente do campo de texto.');
+            });
+    }
+</script>
+
+</body>
+</html>
